@@ -209,3 +209,11 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .vt .c{opacity:1!important}
 }
+
+/* —— 终页大纲图（新增，不改既有页） —— */
+.outline{background:#F6EFE1;min-height:100svh}
+.outline-page{box-sizing:border-box;height:100svh;height:100dvh;display:flex;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) calc(2.6rem + env(safe-area-inset-right,0px)) calc(var(--wh) + env(safe-area-inset-bottom,0px) + 8px) calc(1.2rem + env(safe-area-inset-left,0px));background:#F6EFE1}
+.outline-page picture{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.outline-page img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;opacity:0;animation:outlineIn 1.15s ease forwards}
+@keyframes outlineIn{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.outline-page img{animation:none;opacity:1}}

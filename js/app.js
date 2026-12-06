@@ -61,7 +61,7 @@ const swords=`<div class="emblem" aria-hidden="true" data-k="emblem">
 (function build(){
   ST_.forEach((it,i)=>{
     const sec=document.createElement('section');sec.id='s-'+i;sec.dataset.i=i;sec.dataset.type=it.type;sec.style.cssText=vars(it.pal);
-    const S=it.sec?SECS[it.sec-1]:null;const no=`${pad2(i+1)} / ${N}`;
+    const S=it.sec?SECS[it.sec-1]:null;const no=`${pad2(i+1)} / ${ST_.filter(s=>s.type!=='outline').length}`;
     const stage=`<div class="stage">${sceneHTML(it,i===0)}</div>`;
     names[i]=it.title;
     if(it.type==='hero'){
@@ -80,6 +80,9 @@ const swords=`<div class="emblem" aria-hidden="true" data-k="emblem">
       const cr=it.crack?`<svg class="crack" viewBox="0 0 26 100" preserveAspectRatio="none" aria-hidden="true"><path d="M13 0l-6 14 8 12-9 14 9 12-7 14 8 12-5 14"/></svg>`:'';
       sec.innerHTML=`${stage}<header class="pt-title">${veil(it.pal)}<p class="kick"><b>${S.seg}　${S.name}</b><span>${no}</span></p>${it.emblem?swords:''}<h2><span class="crackw">${it.title}${cr}</span></h2><p class="ctx">${it.ctx}</p></header>
         <div class="vs">${it.verses.map(v=>`<div class="vrow"><article class="vc"><span class="ref">【${v.ref}】</span><p class="vt">${v.t}</p>${it.emblem?`<div class="watch" aria-hidden="true"><span>天亮</span><span class="tr"><i data-k="sun"></i></span><span>星宿出现</span></div>`:''}</article></div>`).join('')}</div>`;
+    }else if(it.type==='outline'){
+      sec.className='outline';
+      sec.innerHTML=`<div class="outline-page"><picture><source type="image/webp" srcset="img/outline.webp?v=1"><img src="img/outline.jpg?v=1" alt="" width="2048" height="1320" decoding="async"></picture></div>`;
     }else{
       sec.className='end';
       sec.innerHTML=`${stage}<div class="pin">${veil(it.pal)}<p class="kick" data-k="seg">结语</p><h2 aria-label="堵住破口"><span class="l" data-k="tl">堵住</span><span class="r" data-k="tr">破口</span></h2><p class="sub" data-k="sub">经文：尼希米记</p><div class="swall" aria-hidden="true">${wallHTML(5,{cap:1,gate:1})}</div></div><div class="endspace"></div>
@@ -126,6 +129,7 @@ function loadImgs(scene){$$('img[data-src]',scene).forEach(im=>{im.src=im.datase
 function loadFor(i){[i,i+1].forEach(j=>{const s=secs[j];if(s){loadImgs(s);const m=s.querySelector('.mapbox img[data-src]');m&&(m.src=m.dataset.src,m.removeAttribute('data-src'))}})}
 secs.forEach((sec,i)=>{
   const scene=$('.scene',sec);
+  if(!scene)return;
   ScrollTrigger.create({trigger:sec,start:'top bottom+=70%',end:'bottom top-=70%',onToggle:s=>{scene.classList.toggle('on',s.isActive);if(s.isActive)loadImgs(scene)}});
   /* 提前一屏就开始解码，滑到时图已在 */
   ScrollTrigger.create({trigger:sec,start:'top bottom+=160%',once:true,onEnter:()=>loadFor(i)});

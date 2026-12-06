@@ -106,6 +106,7 @@ window.STORY=[
            {ref:'尼6:16',t:'我们一切仇敌，四围的外邦人，听见了便惧怕，愁眉不展，因为见这工作完成，是出乎我们的　神。'},
            {ref:'尼7:1',t:'城墙修完，我安了门扇，守门的、歌唱的和利未人都已派定。'}]},
  /* 21 */{type:'end',key:'end',title:'堵住破口',nav:'结语　堵住破口',pal:P.glory,mode:'sparks',img:'restored',f:44,
-   fx:[['glow',30,36,70,'#ffe08a',1,'sun'],['rays',30,36,160,'#ffe8b0',.22,'sunrays']]}
+   fx:[['glow',30,36,70,'#ffe08a',1,'sun'],['rays',30,36,160,'#ffe8b0',.22,'sunrays']]},
+ /* 22 */{type:'outline',key:'outline',title:'大纲',nav:'大纲',pal:{top:'#F6EFE1',bot:'#EFE6D6',fog:'#F6EFE1',ink:'#3a2a1a',fg:'#3a2a1a',acc:'#853728',card:'#F6EFE1'},mode:'dust'}
 ];
 })();
