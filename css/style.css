@@ -142,7 +142,7 @@ h1,h2{font-family:var(--serif);font-weight:400;margin:0}
 .end h2 .r{color:var(--accent)}
 .end .sub{margin:1.4rem 0 0;font:300 clamp(.95rem,2vw,1.25rem) var(--serif);letter-spacing:.9em;margin-right:-.9em;opacity:.85}
 .end .swall{bottom:calc(var(--wh) + 3svh + var(--sab))}
-.endnote{position:relative;z-index:2;margin:0;padding:6svh 1.4rem calc(var(--wh) + 10svh + var(--sab));text-align:center;font:300 .8rem/2.2 var(--sans);letter-spacing:.12em;color:var(--fg)}
+.endnote{position:relative;z-index:2;margin:0;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(250,233,188,0),rgba(250,233,188,.97) 24%);padding:18svh 1.4rem calc(var(--wh) + 10svh + var(--sab));text-align:center;font:300 .8rem/2.2 var(--sans);letter-spacing:.12em;color:var(--fg)}
 .endnote p{margin:.3rem auto;max-width:34rem;opacity:.72}
 .endnote button{margin-top:1.8rem;padding:.9rem 1.8rem;min-height:44px;border:1px solid color-mix(in srgb,var(--fg) 40%,transparent);letter-spacing:.4em;font-size:.8rem;border-radius:2px}
 .endnote button:active{background:color-mix(in srgb,var(--fg) 10%,transparent)}
