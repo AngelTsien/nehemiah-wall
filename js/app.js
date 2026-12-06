@@ -83,7 +83,7 @@ const swords=`<div class="emblem" aria-hidden="true" data-k="emblem">
     }else{
       sec.className='end';
       sec.innerHTML=`${stage}<div class="pin">${veil(it.pal)}<p class="kick" data-k="seg">结语</p><h2 aria-label="堵住破口"><span class="l" data-k="tl">堵住</span><span class="r" data-k="tr">破口</span></h2><p class="sub" data-k="sub">经文：尼希米记</p><div class="swall" aria-hidden="true">${wallHTML(5,{cap:1,gate:1})}</div></div><div class="endspace"></div>
-        <div class="endnote"><p>经文取自和合本（公有领域）。插图为讲道幻灯片中的水彩画；地图海岸线与河流取自 Natural Earth（公有领域），路线为示意。</p><button type="button" id="top">回到开头</button></div>`;
+        <div class="endnote"><button type="button" id="top">回到开头</button></div>`;
     }
     main.appendChild(sec);secs.push(sec);
   });
